@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [2.0.0] - 2026-12-18
+
+- restored TypeScript source (`src/extension.ts`); `npm run build` now works
+- updated `sql-formatter` to v15.10.1
+- added dialects: `clickhouse`, `db2i`, `duckdb`, `tidb`
+- added settings: `identifierCase`, `dataTypeCase`, `functionCase`, `trailingNewline`
+- **breaking:** removed `commaPosition` and `tabulateAlias` (dropped upstream in `sql-formatter` v13+)
+
 ## [1.6.0] - 2023-02-15
 
 - added support for browser extension

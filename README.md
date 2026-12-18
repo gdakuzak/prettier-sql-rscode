@@ -10,7 +10,10 @@ Supports the following SQL Dialects:
 
 - Standard SQL
 - BigQuery
+- ClickHouse
 - DB2
+- DB2i
+- DuckDB
 - Hive
 - MariaDB
 - MySQL
@@ -21,6 +24,7 @@ Supports the following SQL Dialects:
 - SingleStoreDB
 - Snowflake
 - Spark
+- TiDB
 - SQLite
 - Trino (Presto)
 - TransactSQL
@@ -47,9 +51,7 @@ Use the FORMATTING template if it is an issue related the formatting of the SQL,
 
 `Prettier-SQL.logicalOperatorNewline`: Whether to break before or after AND and OR
 
-`Prettier-SQL.tabulateAlias`: Whether to right-align aliases to the longest line in the SELECT clause
-
-`Prettier-SQL.commaPosition`: Where to place commas for SELECT and GROUP BY clauses
+`Prettier-SQL.identifierCase` / `dataTypeCase` / `functionCase`: Whether to print identifiers, data types, or function names in ALL CAPS, lowercase, or preserve existing
 
 `Prettier-SQL.expressionWidth`: Number of characters allowed in each line before breaking
 
