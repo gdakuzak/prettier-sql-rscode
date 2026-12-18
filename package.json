@@ -8,7 +8,7 @@
 		"name": "inferrinizzard"
 	},
 	"license": "MIT",
-	"icon": "prettier-sql-clean.png",
+	"icon": "prettier-sql-rscode.png",
 	"engines": {
 		"vscode": "^1.63.0"
 	},
