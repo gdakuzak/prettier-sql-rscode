@@ -1,6 +1,6 @@
 <a href='https://github.com/gdakuzak/prettier-sql-rscode'><img src="prettier-sql-rscode.png" width="128"/></a>
 
-> Fork/repackage of "Prettier SQL VSCode" by inferrinizzard (MIT). The original repository is no longer available; this is the compiled 1.6.0 release, without changes to its code.
+> Fork/repackage of "Prettier SQL VSCode" by inferrinizzard (MIT). The original repository is no longer available; this fork restores the source (reconstructed from the compiled 1.6.0 release) and keeps `sql-formatter` up to date.
 
 # Prettier SQL [![VSCode](https://img.shields.io/visual-studio-marketplace/v/inferrinizzard.prettier-sql-vscode?label=vscode)](https://marketplace.visualstudio.com/items?itemName=inferrinizzard.prettier-sql-vscode)
 
