@@ -1,4 +1,4 @@
-<a href='https://github.com/sql-formatter-org/sql-formatter'><img src="https://raw.githubusercontent.com/sql-formatter-org/sql-formatter-vscode/master/prettier-sql-clean.png" width="128"/></a>
+<a href='https://github.com/sql-formatter-org/sql-formatter'><img src="https://raw.githubusercontent.com/gdakuzak/prettier-sql-rscode/main/prettier-sql-rscode.png" width="128"/></a>
 
 > Fork/repackage of "Prettier SQL VSCode" by inferrinizzard (MIT). The original repository is no longer available; this is the compiled 1.6.0 release, without changes to its code.
 
