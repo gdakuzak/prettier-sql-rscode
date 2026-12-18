@@ -2,22 +2,22 @@
 	"name": "prettier-sql-rscode",
 	"displayName": "Prettier SQL (RSCode)",
 	"description": "VSCode Extension to format SQL files",
-	"version": "1.6.0",
+	"version": "2.0.0",
 	"publisher": "gdakuzak",
 	"author": {
 		"name": "inferrinizzard"
 	},
 	"license": "MIT",
-	"icon": "prettier-sql-clean.png",
+	"icon": "prettier-sql-rscode.png",
 	"engines": {
 		"vscode": "^1.63.0"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/sql-formatter-org/sql-formatter"
+		"url": "https://github.com/gdakuzak/prettier-sql-rscode"
 	},
 	"bugs": {
-		"url": "https://github.com/sql-formatter-org/sql-formatter/issues"
+		"url": "https://github.com/gdakuzak/prettier-sql-rscode/issues"
 	},
 	"categories": [
 		"Formatters",
@@ -25,16 +25,19 @@
 	],
 	"keywords": [
 		"bigquery",
+		"clickhouse",
 		"db2",
-		"hive",
+		"db2i",
+		"duckdb",
 		"formatter",
+		"hive",
 		"mariadb",
 		"mssql",
 		"mysql",
-		"node",
 		"n1ql",
-		"plsql",
+		"node",
 		"pl/sql",
+		"plsql",
 		"postgres",
 		"postgresql",
 		"presto",
@@ -45,10 +48,11 @@
 		"spark",
 		"sparksql",
 		"sql",
-		"sqlite",
 		"sql server",
-		"trino",
+		"sqlite",
+		"tidb",
 		"transactsql",
+		"trino",
 		"tsql"
 	],
 	"activationEvents": [
@@ -60,35 +64,22 @@
 	"scripts": {
 		"clean": "rimraf out .vscode-test",
 		"compile": "tsc --project ./tsconfig.json",
-		"compile:types": "tsc --emitDeclarationOnly --project ./tsconfig.json",
 		"watch": "tsc --watch --project ./",
-		"build": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
-		"build:prod": "yarn run build --minify && yarn run compile:types",
-		"build:dev": "yarn run build --sourcemap && yarn run compile:types",
-		"lint": "eslint src --ext ts",
-		"pretest": "yarn run compile && yarn run lint",
-		"test": "node ./out/test/runTest.js",
+		"build": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --minify",
 		"vsce:package": "vsce package",
 		"vsce:publish": "vsce publish",
-		"run-in-browser": "vscode-test-web --browserType=chromium --open-devtools --extensionDevelopmentPath=. ."
+		"run-in-browser": "vscode-test-web --browserType=chromium --open-devtools --extensionDevelopmentPath=. .",
+		"typecheck": "tsc --noEmit -p ."
 	},
 	"dependencies": {
-		"sql-formatter": "^12.0.6"
+		"sql-formatter": "^15.10.1"
 	},
 	"devDependencies": {
-		"@types/glob": "^7.1.4",
-		"@types/mocha": "^9.0.0",
 		"@types/node": "14.x",
 		"@types/vscode": "^1.63.0",
-		"@typescript-eslint/eslint-plugin": "^5.1.0",
-		"@typescript-eslint/parser": "^5.1.0",
-		"@vscode/test-electron": "^1.6.2",
 		"@vscode/test-web": "^0.0.34",
 		"esbuild": "^0.14.8",
-		"eslint": "^8.1.0",
-		"glob": "^7.1.7",
-		"mocha": "^9.1.3",
-		"typescript": "^4.4.4",
+		"typescript": "^5.4.0",
 		"vsce": "^2.11.0"
 	},
 	"contributes": {
@@ -118,9 +109,11 @@
 				"Prettier-SQL.SQLFlavourOverride": {
 					"type": "string",
 					"enum": [
-						"sql",
 						"bigquery",
+						"clickhouse",
 						"db2",
+						"db2i",
+						"duckdb",
 						"hive",
 						"mariadb",
 						"mysql",
@@ -131,9 +124,11 @@
 						"singlestoredb",
 						"snowflake",
 						"spark",
+						"sql",
 						"sqlite",
-						"trino",
-						"transactsql"
+						"tidb",
+						"transactsql",
+						"trino"
 					],
 					"default": "sql",
 					"markdownDescription": "Formats `sql` files in another SQL Flavour when no VSCode Language exists, such as the Microsoft PostgreSQL & MSSQL Extensions"
@@ -188,26 +183,6 @@
 					"default": "before",
 					"markdownDescription": "Whether to break before or after AND and OR"
 				},
-				"Prettier-SQL.tabulateAlias": {
-					"type": "boolean",
-					"default": false,
-					"markdownDescription": "Whether to right-align aliases to the longest line in the SELECT clause"
-				},
-				"Prettier-SQL.commaPosition": {
-					"type": "string",
-					"enum": [
-						"before",
-						"after",
-						"tabular"
-					],
-					"enumDescriptions": [
-						"Comma preceding each column",
-						"Comma following each column",
-						"Comma right-aligned to longest column line"
-					],
-					"default": "after",
-					"markdownDescription": "Where to place commas for SELECT and GROUP BY clauses"
-				},
 				"Prettier-SQL.expressionWidth": {
 					"type": "integer",
 					"default": 50,
@@ -229,13 +204,43 @@
 					"type": "boolean",
 					"default": false,
 					"markdownDescription": "Whether to place semicolon on its own line or on previous line"
+				},
+				"Prettier-SQL.identifierCase": {
+					"type": "string",
+					"enum": [
+						"preserve",
+						"upper",
+						"lower"
+					],
+					"default": "preserve",
+					"markdownDescription": "Whether to print identifiers in ALL CAPS, lowercase, or preserve existing"
+				},
+				"Prettier-SQL.dataTypeCase": {
+					"type": "string",
+					"enum": [
+						"preserve",
+						"upper",
+						"lower"
+					],
+					"default": "preserve",
+					"markdownDescription": "Whether to print data types in ALL CAPS, lowercase, or preserve existing"
+				},
+				"Prettier-SQL.functionCase": {
+					"type": "string",
+					"enum": [
+						"preserve",
+						"upper",
+						"lower"
+					],
+					"default": "preserve",
+					"markdownDescription": "Whether to print function names in ALL CAPS, lowercase, or preserve existing"
+				},
+				"Prettier-SQL.trailingNewline": {
+					"type": "boolean",
+					"default": false,
+					"markdownDescription": "Add a newline at the end of the formatted document"
 				}
 			}
 		}
-	},
-	"__metadata": {
-		"installedTimestamp": 1752859936881,
-		"targetPlatform": "undefined",
-		"size": 1528604
 	}
 }

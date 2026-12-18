@@ -1,8 +1,8 @@
-<a href='https://github.com/sql-formatter-org/sql-formatter'><img src="https://raw.githubusercontent.com/sql-formatter-org/sql-formatter-vscode/master/prettier-sql-clean.png" width="128"/></a>
+<a href='https://github.com/gdakuzak/prettier-sql-rscode'><img src="prettier-sql-rscode.png" width="128"/></a>
 
-> Fork/repackage of "Prettier SQL VSCode" by inferrinizzard (MIT). The original repository is no longer available; this is the compiled 1.6.0 release, without changes to its code.
+> Fork/repackage of "Prettier SQL VSCode" by inferrinizzard (MIT). The original repository is no longer available; this fork restores the source (reconstructed from the compiled 1.6.0 release) and keeps `sql-formatter` up to date.
 
-# Prettier SQL [![VSCode](https://img.shields.io/visual-studio-marketplace/v/inferrinizzard.prettier-sql-vscode?label=vscode)](https://marketplace.visualstudio.com/items?itemName=inferrinizzard.prettier-sql-vscode)
+# Prettier SQL [![Open VSX](https://img.shields.io/open-vsx/v/gdakuzak/prettier-sql-rscode?label=open-vsx)](https://open-vsx.org/extension/gdakuzak/prettier-sql-rscode)
 
 Formats SQL files using the [`sql-formatter`](https://github.com/sql-formatter-org/sql-formatter) library
 
@@ -10,7 +10,10 @@ Supports the following SQL Dialects:
 
 - Standard SQL
 - BigQuery
+- ClickHouse
 - DB2
+- DB2i
+- DuckDB
 - Hive
 - MariaDB
 - MySQL
@@ -21,6 +24,7 @@ Supports the following SQL Dialects:
 - SingleStoreDB
 - Snowflake
 - Spark
+- TiDB
 - SQLite
 - Trino (Presto)
 - TransactSQL
@@ -47,9 +51,7 @@ Use the FORMATTING template if it is an issue related the formatting of the SQL,
 
 `Prettier-SQL.logicalOperatorNewline`: Whether to break before or after AND and OR
 
-`Prettier-SQL.tabulateAlias`: Whether to right-align aliases to the longest line in the SELECT clause
-
-`Prettier-SQL.commaPosition`: Where to place commas for SELECT and GROUP BY clauses
+`Prettier-SQL.identifierCase` / `dataTypeCase` / `functionCase`: Whether to print identifiers, data types, or function names in ALL CAPS, lowercase, or preserve existing
 
 `Prettier-SQL.expressionWidth`: Number of characters allowed in each line before breaking
 
